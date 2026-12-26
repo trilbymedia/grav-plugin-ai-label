@@ -65,6 +65,8 @@ class AiLabelPlugin extends Plugin
 
     public function onPluginsInitialized(): void
     {
+        $this->allowLabelFolder();
+
         if ($this->config->get('plugins.ai-label.admin_field', true)) {
             $this->addMetadataField();
         }
@@ -75,6 +77,19 @@ class AiLabelPlugin extends Plugin
         }
 
         $this->enable($events);
+    }
+
+    /**
+     * Since 2.2.13 core takes a watermark only from the folders listed in
+     * `security.media.allowed_roots`, and the cache is not among them. Adds the
+     * folder that the labels are drawn into, and nothing else of the cache.
+     */
+    private function allowLabelFolder(): void
+    {
+        $roots = $this->config->get('security.media.allowed_roots');
+        if (is_array($roots)) {
+            $this->config->set('security.media.allowed_roots', [...$roots, 'cache://images/ai-label']);
+        }
     }
 
     /**
