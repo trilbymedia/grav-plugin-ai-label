@@ -1,3 +1,9 @@
+# v1.0.1
+## 12/31/2026
+
+1. [](#bugfix)
+    * Labels are drawn again on Grav 2.2.13 and later, which takes watermark images only from media folders [#1](https://github.com/trilbymedia/grav-plugin-ai-label/issues/1). Thanks [@alexadams6ix](https://github.com/alexadams6ix)
+
 # v1.0.0
 ## 10/13/2026
 

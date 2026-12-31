@@ -1,7 +1,7 @@
 name: AI Label
 slug: ai-label
 type: plugin
-version: 1.0.0
+version: 1.0.1
 testing: false
 description: Stamps a visible "AI generated" or "AI altered" label on images flagged as made or changed with AI
 icon: tag
